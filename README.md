@@ -1,6 +1,6 @@
 # R2P2-darwin
 
-[![CI](https://github.com/bash0C7/R2P2-darwin/actions/workflows/ci.yml/badge.svg)](https://github.com/bash0C7/R2P2-darwin/actions/workflows/ci.yml)
+[![CI](https://github.com/minishibakobo/R2P2-darwin/actions/workflows/ci.yml/badge.svg)](https://github.com/minishibakobo/R2P2-darwin/actions/workflows/ci.yml)
 
 日本語版: [README_jp.md](README_jp.md)
 
@@ -36,7 +36,7 @@ on the iOS Simulator. No Apple Developer account and no signing needed.
 3. Clone and verify the prerequisites:
 
    ```sh
-   git clone https://github.com/bash0C7/R2P2-darwin.git
+   git clone https://github.com/minishibakobo/R2P2-darwin.git
    cd R2P2-darwin
    rake check
    ```
