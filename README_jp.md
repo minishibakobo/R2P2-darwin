@@ -1,6 +1,6 @@
 # R2P2-darwin
 
-[![CI](https://github.com/bash0C7/R2P2-darwin/actions/workflows/ci.yml/badge.svg)](https://github.com/bash0C7/R2P2-darwin/actions/workflows/ci.yml)
+[![CI](https://github.com/minishibakobo/R2P2-darwin/actions/workflows/ci.yml/badge.svg)](https://github.com/minishibakobo/R2P2-darwin/actions/workflows/ci.yml)
 
 English: [README.md](README.md)
 
@@ -36,7 +36,7 @@ exampleです。Apple Developerアカウントも署名も要りません。
 3. cloneして前提条件を確認します:
 
    ```sh
-   git clone https://github.com/bash0C7/R2P2-darwin.git
+   git clone https://github.com/minishibakobo/R2P2-darwin.git
    cd R2P2-darwin
    rake check
    ```

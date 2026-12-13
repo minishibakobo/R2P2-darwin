@@ -7,7 +7,7 @@
 # prompt on first launch). That step cannot be automated.
 set -euo pipefail
 
-DARWIN_ROOT=${DARWIN_ROOT:-/Users/bash/dev/src/github.com/bash0C7/R2P2-darwin}
+DARWIN_ROOT=${DARWIN_ROOT:-/Users/bash/dev/src/github.com/minishibakobo/R2P2-darwin}
 TEST_DIR="$DARWIN_ROOT/mrbgems/hal-ble-darwin/test"
 DEST=${DEST:-$HOME/Applications}
 ONLY=${1:-all}
