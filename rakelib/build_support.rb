@@ -156,34 +156,3 @@ def stage_libmruby(config, build_name, vendor_dir, &after_build)
   File.write(staged, "#{build_name} #{built}") if built
   puts "Staged #{build_name} libmruby.a + headers under #{vendor_dir}"
 end
-
-# The prism under picoruby-mruby's mruby ships its templates but not the files
-# they generate; templates/template.rb
-# produces include/prism/ast.h and the sources beside it. The host mrbc (picoruby's
-# build_mrbc_exec hook) compiles prism during the presym scan, before any
-# mrbgem.rake can run the generator, so on a clean clone the build aborts on the
-# missing header. Generate them right after every fetch, so a refresh onto another
-# prism replaces what the previous one generated. Skips a copy whose template.rb is
-# absent (template layout differs); the generator is idempotent.
-PRISM_TEMPLATE_DIRS = [
-  File.join(
-    PICORUBY_SRC,
-    "mrbgems", "picoruby-mruby", "lib", "mruby",
-    "mrbgems", "mruby-compiler", "lib", "prism"
-  ),
-]
-
-def generate_prism_templates(stale_only: false)
-  PRISM_TEMPLATE_DIRS.each do |dir|
-    ast = File.join(dir, "include", "prism", "ast.h")
-    inputs = Dir.glob(File.join(dir, "templates", "**", "*")) + [File.join(dir, "config.yml")]
-    next if stale_only && File.exist?(ast) &&
-            inputs.none? { |f| File.file?(f) && File.mtime(f) > File.mtime(ast) }
-    template = File.join(dir, "templates", "template.rb")
-    unless File.exist?(template)
-      puts "prism templates: template.rb absent (#{template}); skipping"
-      next
-    end
-    sh "cd #{dir.shellescape} && #{RbConfig.ruby.shellescape} templates/template.rb"
-  end
-end

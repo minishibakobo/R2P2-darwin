@@ -28,7 +28,6 @@ task :setup do
     sh "git clone --recursive --branch #{PICORUBY_REF.shellescape} " \
        "#{PICORUBY_REPO.shellescape} #{PICORUBY_SRC.shellescape}"
   end
-  generate_prism_templates(stale_only: true)
 end
 
 desc "Re-fetch PICORUBY_REF into the existing vendor/picoruby (env: PICORUBY_REPO / PICORUBY_REF)"
@@ -39,7 +38,6 @@ task :refresh do
   sh "git -C #{PICORUBY_SRC.shellescape} submodule update --init --recursive"
   sh "git -C #{PICORUBY_SRC.shellescape} submodule foreach --quiet --recursive git clean -ffdxq"
   sh "git -C #{PICORUBY_SRC.shellescape} clean -ffdxq"
-  generate_prism_templates
 end
 
 # Defines the full ios:<name> namespace for one example app:

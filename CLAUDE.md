@@ -69,10 +69,6 @@ source of truth。**このファイルにはREADMEに書いていないことだ
   buildの入力を足すとき（configが読む環境変数、本repoの外のfile）は`mruby_inputs_digest`にも足す。
   gemがbuild中に作る成果物（`hal-ble-darwin`のSwift dylibなど）は、gemの`build_dir`の下に置く。gemのdirに置くと、
   rakeを飛ばしたときに消えたままになる
-- **`rake setup`がprism templateを生成し直すのは、`include/prism/ast.h`が無いか、`templates/`か
-  `config.yml`のほうが新しいcopyだけ。** 毎回生成すると、`ast.h`をincludeするobjectが毎回compileし直される。
-  `rake refresh`は、vendor/picorubyのsubmoduleに加えてtop levelも`git clean -ffdx`し、
-  全copyのprism templateを生成し直す
 - **AOTカーネル(`examples/ios/*/aot-kernel/`)のspinel/spinel-mrbgem pinは`.github/aot-pins.yml`が
   単一source of truth。** 個別のci.yml stepやRakefileにrefをハードコードしない。追従・更新は
   `rake aot:*`（`rakelib/aot.rake`）と`aot-pin-refresh` skill(`.claude/skills/aot-pin-refresh/`)
