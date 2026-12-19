@@ -103,7 +103,7 @@ def source_from_d(d_file)
   files.find { |f| f.end_with?(".c") && File.exist?(f) }
 end
 
-arm64_objs = Dir.glob(File.join(BUILD_DIR, "**", "*.o")).select { |o| arm64?(o) }
+arm64_objs = Dir.glob(File.join(BUILD_DIR, "**", "*.o")).reject { |o| o.include?("/swift/") }.select { |o| arm64?(o) }
 puts "#{arm64_objs.count} arm64 objects to recompile as arm64_32"
 
 new_arm32_objs = []
