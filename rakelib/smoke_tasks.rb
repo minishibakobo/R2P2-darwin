@@ -22,15 +22,13 @@ def link_bridge(config, main_c, out)
   ].map { |d| "-D#{d}" }.join(" ")
 
   # picoruby.h uses angle-bracket includes for mrc_common.h (mruby-compiler),
-  # mruby.h (picoruby-mruby/lib/mruby), and prism.h (mruby-compiler/lib/prism).
+  # mruby.h (picoruby-mruby/lib/mruby), and prism.h (mruby-compiler/vendor/prism,
+  # with ast.h generated into the build tree).
   # The host build's include/ supplies the generated presym/id.h.
   # task.h is in mruby-task/include.
   includes = [
     File.join(PICORUBY_SRC, "include"),
     File.join(PICORUBY_SRC, "mrbgems", "mruby-compiler", "include"),
-    File.join(PICORUBY_SRC, "mrbgems", "mruby-compiler", "lib", "prism", "include"),
-    # Newer picoruby keeps prism under vendor/ and generates ast.h into the
-    # build tree.
     File.join(PICORUBY_SRC, "mrbgems", "mruby-compiler", "vendor", "prism", "include"),
     File.join(host_build_root(config), "prism", "include"),
     File.join(PICORUBY_SRC, "mrbgems", "picoruby-mruby", "lib", "mruby", "include"),

@@ -36,7 +36,6 @@ targets:
         HEADER_SEARCH_PATHS:
           - "$(SRCROOT)/../../../vendor/picoruby/include"
           - "$(SRCROOT)/../../../vendor/picoruby/mrbgems/mruby-compiler/include"
-          - "$(SRCROOT)/../../../vendor/picoruby/mrbgems/mruby-compiler/lib/prism/include"
           - "$(SRCROOT)/../../../vendor/picoruby/mrbgems/mruby-compiler/vendor/prism/include"
           - "$(SRCROOT)/../../../build/prism/include"
           - "$(SRCROOT)/../../../vendor/picoruby/mrbgems/picoruby-mruby/lib/mruby/include"

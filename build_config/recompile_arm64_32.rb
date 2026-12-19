@@ -70,7 +70,6 @@ INCLUDES = [
   "vendor/picoruby/mrbgems/picoruby-mruby/lib/mruby/include",
   "vendor/picoruby/mrbgems/picoruby-mruby/include",
   "vendor/picoruby/mrbgems/mruby-compiler/include",
-  "vendor/picoruby/mrbgems/mruby-compiler/lib/prism/include",
   "vendor/picoruby/mrbgems/mruby-compiler/vendor/prism/include",
   "build/prism/include",
   "vendor/picoruby/mrbgems/picoruby-mruby/lib/mruby/mrbgems/mruby-task/include",
