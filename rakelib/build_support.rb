@@ -157,8 +157,8 @@ def stage_libmruby(config, build_name, vendor_dir, &after_build)
   puts "Staged #{build_name} libmruby.a + headers under #{vendor_dir}"
 end
 
-# The vendored prism (mrbgems/mruby-compiler, and the copy under picoruby-mruby's
-# mruby) ships its templates but not the files they generate; templates/template.rb
+# The prism under picoruby-mruby's mruby ships its templates but not the files
+# they generate; templates/template.rb
 # produces include/prism/ast.h and the sources beside it. The host mrbc (picoruby's
 # build_mrbc_exec hook) compiles prism during the presym scan, before any
 # mrbgem.rake can run the generator, so on a clean clone the build aborts on the
@@ -166,7 +166,6 @@ end
 # prism replaces what the previous one generated. Skips a copy whose template.rb is
 # absent (template layout differs); the generator is idempotent.
 PRISM_TEMPLATE_DIRS = [
-  File.join(PICORUBY_SRC, "mrbgems", "mruby-compiler", "lib", "prism"),
   File.join(
     PICORUBY_SRC,
     "mrbgems", "picoruby-mruby", "lib", "mruby",
