@@ -1,7 +1,7 @@
 #include <sys/socket.h>
 #include "mruby.h"
 #undef connect
-#undef accept
+#undef listen
 
 static int
 nosigpipe(int fd)
@@ -20,9 +20,9 @@ picorb_darwin_connect(int fd, const struct sockaddr *addr, socklen_t len)
 }
 
 int
-picorb_darwin_accept(int fd, struct sockaddr *addr, socklen_t *len)
+picorb_darwin_listen(int fd, int backlog)
 {
-  return nosigpipe(accept(fd, addr, len));
+  return listen(nosigpipe(fd), backlog);
 }
 
 void
