@@ -43,6 +43,6 @@ MRuby::Build.new("host") do |conf|
   # picorake for the REPL's Rakefile pane: picorake-cli (with its core gem),
   # pinned to a picorake commit, and the example gem that runs it.
   conf.gem github: "minishibakobo/picorake", path: "mrbgems/picorake-cli",
-           checksum_hash: "df6dc4d56640aa90e6ca6295e5bde727b4d4c202"
+           checksum_hash: "b46d1ea6fadda20aecd093066ad37ca58671a7b5"
   conf.gem File.expand_path("../examples/ios/repl/picoruby-picorake_repl", __dir__)
 end
