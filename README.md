@@ -56,8 +56,9 @@ The first run also fetches the pinned commits of spinel and spinel-mrbgem (a sha
 fetch) into `build/aot` and builds spinel; they compile the repl example's
 [native kernel](#compiling-a-hot-method-ahead-of-time).
 The first run clones picoruby with submodules (~1.2 GB; build output brings the
-working tree to roughly 3 GB). Any ambient Ruby >= 2.7 (rbenv / asdf / system)
-drives the Rakefile; `.ruby-version` pins 4.0.5 for version managers.
+working tree to roughly 3 GB). The Rakefile and the picoruby build need CRuby 3.4
+or later, which the Ruby that macOS ships is not. `.ruby-version` pins the version
+for version managers such as rbenv.
 
 ## What this repository is
 

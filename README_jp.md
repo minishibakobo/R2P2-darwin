@@ -55,9 +55,9 @@ exampleです。Apple Developerアカウントも署名も要りません。
 初回は、repl exampleの[ネイティブカーネル](#ホットなメソッドを事前コンパイルする)をコンパイルするspinelとspinel-mrbgemの
 pinしたcommitだけを`build/aot`へ浅くfetchし、spinelをビルドします。
 初回はサブモジュール込みでpicorubyをcloneするため約1.2GB、ビルド出力を
-含めると作業ツリーは約3GBになります。Rakefileを動かすのは環境にあるRuby 2.7
-以上なら何でも構いません（rbenv / asdf / システム）。`.ruby-version`は
-バージョンマネージャ向けに4.0.5を固定しています。
+含めると作業ツリーは約3GBになります。Rakefileとpicorubyのビルドには
+CRuby 3.4以上が必要です。macOS付属のRubyでは動きません。`.ruby-version`は、
+rbenvなどのバージョンマネージャ向けにバージョンを固定しています。
 
 ## このリポジトリの位置づけ
 
