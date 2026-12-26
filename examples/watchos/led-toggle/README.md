@@ -72,12 +72,9 @@ integers stay 64-bit. It is the only boxing choice that is correct on the watch.
 
 ### Producing an arm64_32 archive
 
-picoruby's mruby build does not target `arm64_32` directly; without explicit
-arch flags it emits host-arch or `arm64` objects. `rake watchos:led:device:lib`
-closes that gap: it cross-builds, then runs
-`build_config/recompile_arm64_32.rb`, which re-archives an `arm64_32`-only
-`libmruby.a` before it reaches Xcode. You do not have to run that script
-yourself — the task does it.
+`build_config/r2p2-picoruby-watchos-device.rb` passes `-arch arm64_32` and the
+watchOS SDK to clang, so `rake watchos:led:device:lib` compiles every object of
+`libmruby.a` as `arm64_32`.
 
 ### No fork, no exec
 
@@ -125,7 +122,7 @@ Before the first device build, replace `DEVELOPMENT_TEAM: YOUR_TEAM_ID` in
 [Running on a device](../../../README.md#running-on-a-device).
 
 ```sh
-rake watchos:led:device:all   # lib (+ arm64_32 pass) -> gen -> build -> install -> launch
+rake watchos:led:device:all   # lib -> gen -> build -> install -> launch
 ```
 
 Or step by step:

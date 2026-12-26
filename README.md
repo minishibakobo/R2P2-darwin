@@ -224,9 +224,9 @@ rake watchos:app:device:{lib,build,check,run,all}
 
 A task aborts naming the first variable it needs that is unset. `lib` and
 `device:lib` stage `libmruby.a` and the picoruby headers under
-`$APP_DIR/Vendor`; `watchos:app:device:lib` re-archives the device build as
-`arm64_32`. `gen` runs `xcodegen` with `R2P2_DARWIN` set to this repository's
-root, so the app's `project.yml` refers to this tree as
+`$APP_DIR/Vendor`. The build config of a watch app's `device:lib` passes
+`-arch arm64_32` itself. `gen` runs `xcodegen` with `R2P2_DARWIN` set to this
+repository's root, so the app's `project.yml` refers to this tree as
 `${R2P2_DARWIN}/bridge`, `${R2P2_DARWIN}/vendor/picoruby/...` and
 `${R2P2_DARWIN}/build/ios-<name>-sim/include`.
 
@@ -503,7 +503,6 @@ R2P2-darwin/
   build_config/
     r2p2-picoruby-ios-<example>-{sim,device}.rb     per-example iOS cross-builds
     r2p2-picoruby-watchos-<example>-{sim,device}.rb watchOS cross-builds
-    recompile_arm64_32.rb                           arm64_32 re-archive for the watch
     r2p2-picoruby-darwin{,-ble,-single}.rb          macOS host builds
     r2p2-picoruby-host.rb                           host build behind `rake smoke`
     r2p2-picoruby-ios-{rng,mbedtls,io-console}-sim.rb

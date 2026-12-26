@@ -70,12 +70,9 @@ unionの中に詰めずに置かれ、整数は64bitのままです。時計上�
 
 ### arm64_32のアーカイブを作る
 
-picorubyのmrubyビルドは`arm64_32`を直接ターゲットにしません。archフラグを明示
-しなければホストarchか`arm64`のオブジェクトを吐きます。
-`rake watchos:led:device:lib`がその穴を埋めます。クロスビルドしたあと
-`build_config/recompile_arm64_32.rb`を走らせ、Xcodeへ渡る前に`arm64_32`だけの
-`libmruby.a`を再アーカイブします。このスクリプトを自分で叩く必要はありません。
-タスクがやります。
+`build_config/r2p2-picoruby-watchos-device.rb`がclangに`-arch arm64_32`とwatchOSの
+SDKを渡すので、`rake watchos:led:device:lib`は`libmruby.a`の全オブジェクトを
+`arm64_32`でコンパイルします。
 
 ### forkもexecも使えない
 
@@ -122,7 +119,7 @@ Team IDに置き換えてください。詳細は
 [実機で動かす](../../../README_jp.md#実機で動かす)を参照。
 
 ```sh
-rake watchos:led:device:all   # lib（+ arm64_32 パス）-> gen -> build -> install -> launch
+rake watchos:led:device:all   # lib -> gen -> build -> install -> launch
 ```
 
 段階的に実行する場合:

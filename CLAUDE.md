@@ -45,7 +45,6 @@ source of truth。**このファイルにはREADMEに書いていないことだ
   メモリ破壊になる。`MRB_BASELINE_PROFILE=1` はconfigに書かれず `picoruby-mruby` がbuild-wideに
   足すので、手書きの側が追従する。確認は `cd vendor/picoruby && rake -v` のcompile commandから
   `-D` を抽出して突合
-- `picoruby-mruby/mrbgem.rake` を変えたら `build_config/recompile_arm64_32.rb` も追従する
 - `mrbgems/hal-ble-darwin/ext/` はSwift package（virtual-peripheralのproject.ymlもここを参照する）。
   C sourceは `src/` に置く
 - **`build/<target>/`のstale化は`stage_libmruby`のstampが防ぐ。** mrubyはsourceのmtime、`.d`のheader、
@@ -56,7 +55,7 @@ source of truth。**このファイルにはREADMEに書いていないことだ
   本repoのgem（`mrbgems/`と`examples/`配下で`mrbgem.rake`を持つdir）の`mrbgem.rake`全部のdigest +
   それらのgemのfile pathの一覧」を記録し、一致しなければdirごと捨てて再buildする。
   gemのsourceとheaderの中身はstampに入れず、mrubyに追わせる。
-  stampを回避してbuildするpath（`recompile_arm64_32.rb`の直接起動など）を足すときは、
+  stampを回避してbuildするpathを足すときは、
   stampの更新も一緒に足す
 - **入力が変わっていないmrubyのbuildは、mrubyのrakeを起動しない（`mruby_build`）。** 本家は設定を読み込むたびに
   `src/version.c`を書き直し、`picoruby-shell`の`shell_executables`を消して作り直すので、rakeを起動すると

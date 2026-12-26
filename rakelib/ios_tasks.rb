@@ -247,10 +247,7 @@ namespace :watchos do
     namespace :device do
       desc "Cross-build libmruby.a for watchOS device (arm64_32) and stage under examples/watchos/led-toggle/Vendor (env: WATCHOS_MIN)"
       task lib: :setup do
-        stage_libmruby("r2p2-picoruby-watchos-device.rb", "watchos-device", watch_vendor) do
-          sh "ruby #{File.join(ROOT, "build_config", "recompile_arm64_32.rb").shellescape} " \
-             "watchos-device r2p2-picoruby-watchos-device.rb"
-        end
+        stage_libmruby("r2p2-picoruby-watchos-device.rb", "watchos-device", watch_vendor)
       end
 
       desc "Build the Watch LED Toggle app, signed, for the connected Apple Watch"
@@ -422,10 +419,7 @@ namespace :watchos do
       task lib: :setup do
         a = external_app("watchos")
         cfg, = app_env("MRUBY_CONFIG_DEVICE")
-        stage_libmruby(cfg, a[:device_build], a[:vendor]) do
-          sh "ruby #{File.join(ROOT, "build_config", "recompile_arm64_32.rb").shellescape} " \
-             "#{a[:device_build].shellescape} #{cfg.shellescape}"
-        end
+        stage_libmruby(cfg, a[:device_build], a[:vendor])
       end
 
       desc "Build the external watch app, signed, for the connected Apple Watch (#{EXTERNAL_APP_ENV_DESC})"

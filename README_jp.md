@@ -220,8 +220,8 @@ rake watchos:app:device:{lib,build,check,run,all}
 | `APP_CONSOLE` | `device:run`のみ。`1`でconsole起動に`--terminate-existing`を足し、動いているものを置き換えてプロセス終了時にタスクが戻る |
 
 タスクは必要な変数が未設定なら、その名前を出して止まります。`lib`と`device:lib`は
-`libmruby.a`とpicorubyのヘッダを`$APP_DIR/Vendor`に置き、`watchos:app:device:lib`は
-デバイスビルドを`arm64_32`で再アーカイブします。`gen`は`R2P2_DARWIN`に本リポジトリの
+`libmruby.a`とpicorubyのヘッダを`$APP_DIR/Vendor`に置きます。
+watchアプリの`device:lib`のビルド設定には、`-arch arm64_32`を書いておきます。`gen`は`R2P2_DARWIN`に本リポジトリの
 ルートを入れて`xcodegen`を走らせるので、アプリの`project.yml`はこのツリーを
 `${R2P2_DARWIN}/bridge`、`${R2P2_DARWIN}/vendor/picoruby/...`、
 `${R2P2_DARWIN}/build/ios-<name>-sim/include`として参照します。
@@ -473,7 +473,6 @@ R2P2-darwin/
   build_config/
     r2p2-picoruby-ios-<example>-{sim,device}.rb     example ごとの iOS クロスビルド
     r2p2-picoruby-watchos-<example>-{sim,device}.rb watchOS クロスビルド
-    recompile_arm64_32.rb                           Apple Watch 向け arm64_32 再アーカイブ
     r2p2-picoruby-darwin{,-ble,-single}.rb          macOS ホストビルド
     r2p2-picoruby-host.rb                           `rake smoke` が使うホストビルド
     r2p2-picoruby-ios-{rng,mbedtls,io-console}-sim.rb

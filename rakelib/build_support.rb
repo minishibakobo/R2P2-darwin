@@ -110,7 +110,6 @@ def mruby_build(env, record, output)
   end
   rm_f record
   sh env, "cd #{PICORUBY_SRC.shellescape} && rake"
-  yield if block_given?
   return nil unless want && File.file?(output) && mruby_inputs_digest(env) == want
   File.write(record, mruby_build_record(want, output))
   File.read(record)
@@ -138,12 +137,12 @@ end
 # Cross-build libmruby.a with the given build_config and stage the archive +
 # picoruby headers under <vendor_dir>. `build_name` is the MRuby build name (the
 # build/<name>/ output dir). Shared by each example's lib task.
-def stage_libmruby(config, build_name, vendor_dir, &after_build)
+def stage_libmruby(config, build_name, vendor_dir)
   stamp = invalidate_stale_build(config, build_name)
   cfg = build_config_path(config)
   dir = File.join(BUILD_DIR, build_name)
   lib = File.join(dir, "lib", "libmruby.a")
-  built = mruby_build(mruby_env(cfg), File.join(dir, ".r2p2-inputs"), lib, &after_build)
+  built = mruby_build(mruby_env(cfg), File.join(dir, ".r2p2-inputs"), lib)
   File.write(File.join(dir, ".r2p2-build-stamp"), stamp)
   raise "expected #{lib} not found" unless File.file?(lib)
   staged = File.join(vendor_dir, ".r2p2-staged")
