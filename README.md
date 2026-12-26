@@ -159,6 +159,7 @@ rake clobber   # clean + remove vendor/picoruby
 | `DEVICE_NAME` | unset | substring of the device name (as `xcrun devicectl list devices` prints it) pinning which paired device the `device:` tasks target; needed when several of the same platform are reachable |
 | `WATCHOS_MIN` | `11.0` | watchOS deployment target minimum |
 | `MRUBY_CONFIG` | `build_config/r2p2-picoruby-darwin.rb` | build config for the `macos:` host tasks |
+| `R2P2_RUBY_PREFIX` | unset | directory whose `bin/ruby` and `bin/rake` build mruby instead of those on `PATH`, such as a PicoRuby installed by [picoruby-bundler](https://github.com/minishibakobo/picoruby-bundler) |
 
 ## Examples
 

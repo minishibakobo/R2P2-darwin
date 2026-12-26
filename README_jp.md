@@ -156,6 +156,7 @@ rake clobber   # clean に加えて vendor/picoruby も削除
 | `DEVICE_NAME` | 未設定 | `device:`タスクが対象とする実機を名前の部分一致で固定する。複数台がpairedで、どれも"connected"を報告しないときに必要 |
 | `WATCHOS_MIN` | `11.0` | watchOSのdeployment target下限 |
 | `MRUBY_CONFIG` | `build_config/r2p2-picoruby-darwin.rb` | `macos:`ホストタスクのビルド設定 |
+| `R2P2_RUBY_PREFIX` | 未設定 | mrubyのビルドに、`PATH`上のものの代わりに使う`bin/ruby`と`bin/rake`があるディレクトリ。[picoruby-bundler](https://github.com/minishibakobo/picoruby-bundler)でインストールしたPicoRubyなどを指定する |
 
 ## Example
 

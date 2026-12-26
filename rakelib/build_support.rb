@@ -4,7 +4,10 @@
 # Read by the Rakefile, in its order.
 
 def mruby_env(cfg)
-  { "MRUBY_BUILD_DIR" => BUILD_DIR, "MRUBY_CONFIG" => File.absolute_path(cfg) }
+  env = { "MRUBY_BUILD_DIR" => BUILD_DIR, "MRUBY_CONFIG" => File.absolute_path(cfg) }
+  prefix = ENV["R2P2_RUBY_PREFIX"] or return env
+  File.file?(File.join(prefix, "bin", "rake")) or raise "R2P2_RUBY_PREFIX: no bin/rake in #{prefix}"
+  env.merge("PATH" => "#{prefix}/bin:#{ENV["PATH"]}")
 end
 
 DEFAULT_HOST_CONFIG = File.join(ROOT, "build_config", "r2p2-picoruby-darwin.rb")
