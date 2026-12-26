@@ -34,7 +34,7 @@ jobs:
 
       # mruby_pl's gems and tools/aot.rb are found beside this checkout, as in ci.yml.
       - name: Clone mruby_pl beside the checkout
-        run: git clone --quiet --depth 1 https://github.com/bash0C7/mruby_pl.git ../mruby_pl
+        run: git clone --quiet --depth 1 https://github.com/minishibakobo/mruby_pl.git ../mruby_pl
 
       - name: Resolve picoruby ref
         id: picoruby
@@ -73,7 +73,7 @@ jobs:
 
       # mruby_pl's gems and tools/aot.rb are found beside this checkout, as in ci.yml.
       - name: Clone mruby_pl beside the checkout
-        run: git clone --quiet --depth 1 https://github.com/bash0C7/mruby_pl.git ../mruby_pl
+        run: git clone --quiet --depth 1 https://github.com/minishibakobo/mruby_pl.git ../mruby_pl
 
       - name: Install xcodegen
         run: brew install xcodegen

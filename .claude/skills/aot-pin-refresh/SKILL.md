@@ -34,7 +34,7 @@ overwrites `.github/aot-pins.yml` on success, mirroring spinel-mrbgem's own `che
 
 ## Procedure
 
-1. **Check spinel-mrbgem first, in its own repo** (`~/dev/src/github.com/bash0C7/spinel-mrbgem`, its
+1. **Check spinel-mrbgem first, in its own repo** (`~/dev/src/github.com/minishibakobo/spinel-mrbgem`, its
    own `spinel-tracking` skill). This repo's spinel-mrbgem pin should only ever advance to a
    spinel-mrbgem commit that repo's own `spinel:check_pin` has already verified — do not skip
    straight from an old spinel-mrbgem to a new spinel from here.
@@ -51,7 +51,7 @@ overwrites `.github/aot-pins.yml` on success, mirroring spinel-mrbgem's own `che
 4. **If it fails**: the failure is almost always the same handful of shapes spinel
    changes between commits — a runtime header rename, a generated-function C type
    rename, or a new/removed runtime source file. These are spinel-mrbgem's problem, not this
-   repo's: go fix them in `~/dev/src/github.com/bash0C7/spinel-mrbgem` (its `spinel-tracking`
+   repo's: go fix them in `~/dev/src/github.com/minishibakobo/spinel-mrbgem` (its `spinel-tracking`
    skill), verify green there, push, and only then retry `aot:bump_pins` here with the
    fixed spinel-mrbgem commit. This repo's own code (`build_config/`, `project.yml`,
    `Sources/*.swift`) almost never needs to change for a spinel/spinel-mrbgem bump — if

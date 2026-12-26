@@ -69,7 +69,7 @@ end
 
 def aot_checkout_spinel_mrbgem(dest, ref)
   return if aot_git_head(dest) == ref
-  aot_fetch("https://github.com/bash0C7/spinel-mrbgem.git", dest, ref)
+  aot_fetch("https://github.com/minishibakobo/spinel-mrbgem.git", dest, ref)
 end
 
 def aot_regen_kernel(k)

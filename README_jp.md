@@ -283,7 +283,7 @@ BLE設定でビルドしたバイナリは、`./build/r2p2-picoruby-darwin-ble/h
 出しを、署名済み・許可済みであっても例外なく`SIGABRT`で落とします。本リポジトリ
 はバイナリを産出するところまでを担い、それをバンドル化して`open -a`で起動する
 のは利用側の責務です。実例は
-[stackchan-picorubyの`pc/stackchan-pico`](https://github.com/bash0C7/stackchan-picoruby/tree/main/pc/stackchan-pico)
+[stackchan-picorubyの`pc/stackchan-pico`](https://github.com/minishibakobo/stackchan-picoruby/tree/main/pc/stackchan-pico)
 にあります。
 
 ## ビルドの検証
@@ -424,7 +424,7 @@ gemを足します。`virtual-peripheral`で`Array#pack`が使えて
 ここまではすべてインタプリタ実行です。起動時にprismが`app.rb`をコンパイルし、VMが
 それを走らせます。割に合うだけホットなメソッドは、代わりにビルド前にネイティブ
 コードへコンパイルできます。matzのspinel AOTコンパイラでコンパイルし、
-[spinel-mrbgem](https://github.com/bash0C7/spinel-mrbgem)でPicoRubyのmrbgemに包んで、他のgemと
+[spinel-mrbgem](https://github.com/minishibakobo/spinel-mrbgem)でPicoRubyのmrbgemに包んで、他のgemと
 同じようにリンクします。
 
 カーネルは`def self.`メソッドを持つモジュールで、各メソッドは`def`の上のインラインの

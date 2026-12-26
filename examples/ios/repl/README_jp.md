@@ -158,7 +158,7 @@ Rakefileは2種類あり、混ぜません。
 アプリ内用は`Rakefile`という名前にしません（そのdirで`rake`を打ったときに開発用と取り違えるため）。
 開発用からアプリ内用を読むのは、ホストで同じ文面を確かめる`smoke:picorake`だけです。
 
-Rakeの画面は、Rakefileを[picorake](https://github.com/bash0C7/picorake)（PicoRubyで
+Rakeの画面は、Rakefileを[picorake](https://github.com/minishibakobo/picorake)（PicoRubyで
 Rakefileを読むタスクランナー）で走らせます。エディタの上の欄は`picorake`のコマンド行の
 続きです（空なら`default`。`-n`、`-T`、`NAME=VALUE`、`task[arg,...]`はpicorakeのとおり）。
 Runすると、端末で打ったときのように出します。
@@ -191,7 +191,7 @@ $ picorake 引数        実行
 コードへコンパイルしたものとして走らせます。両者をベンチマークで突き合わせるため
 です。`BenchTick.tick(seed, n)`（`aot-kernel/bench_tick.rb`）をmatzの
 [spinel](https://github.com/matz/spinel)がコンパイルし、
-[spinel-mrbgem](https://github.com/bash0C7/spinel-mrbgem)が`picoruby-bench_tick` mrbgemに
+[spinel-mrbgem](https://github.com/minishibakobo/spinel-mrbgem)が`picoruby-bench_tick` mrbgemに
 包みます。seedのインタプリタ版は`bench_tick_rb`です。
 
 `Sources/ContentView.swift`のseedはまずインタプリタ版とネイティブ版の結果が一致

@@ -302,7 +302,7 @@ aborts (`SIGABRT`) any CoreBluetooth call from a process that LaunchServices
 did not start out of an app bundle declaring `NSBluetoothAlwaysUsageDescription`
 — signing and prior authorization make no difference. This repository produces the binary; wrapping
 it in such a bundle and launching it with `open -a` belongs to the consumer.
-[stackchan-picoruby's `pc/stackchan-pico`](https://github.com/bash0C7/stackchan-picoruby/tree/main/pc/stackchan-pico)
+[stackchan-picoruby's `pc/stackchan-pico`](https://github.com/minishibakobo/stackchan-picoruby/tree/main/pc/stackchan-pico)
 is a worked example.
 
 ## Verifying the build
@@ -452,7 +452,7 @@ host build before relying on it on a device.
 Everything above runs interpreted: prism compiles `app.rb` at launch and the VM
 executes it. A method that is hot enough to be worth it can instead be compiled
 to native code before the build, with matz's spinel AOT compiler, wrapped into a
-PicoRuby mrbgem by [spinel-mrbgem](https://github.com/bash0C7/spinel-mrbgem) and linked in
+PicoRuby mrbgem by [spinel-mrbgem](https://github.com/minishibakobo/spinel-mrbgem) and linked in
 like any other gem.
 
 A kernel is a module of `def self.` methods, each typed by an inline `#:` RBS

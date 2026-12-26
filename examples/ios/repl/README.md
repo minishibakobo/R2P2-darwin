@@ -170,7 +170,7 @@ The in-app one is not named `Rakefile`, so `rake` typed in its directory cannot
 pick it up as the development one. The only development task that reads it is
 `smoke:picorake`, which checks the very same text on the host.
 
-The Rake pane runs a Rakefile with [picorake](https://github.com/bash0C7/picorake),
+The Rake pane runs a Rakefile with [picorake](https://github.com/minishibakobo/picorake),
 a task runner for PicoRuby that reads Rakefiles. Above the editor is the rest of
 the `picorake` command line (empty runs `default`; `-n`, `-T`, `NAME=VALUE`
 and `task[arg,...]` work as in picorake). A Run prints what a terminal would:
@@ -206,7 +206,7 @@ compiled ahead of the build, so the two can be benchmarked against each other.
 `BenchTick.tick(seed, n)` (`aot-kernel/bench_tick.rb`) is compiled by matz's
 [spinel](https://github.com/matz/spinel) and wrapped into the
 `picoruby-bench_tick` mrbgem by
-[spinel-mrbgem](https://github.com/bash0C7/spinel-mrbgem). The interpreted baseline in the
+[spinel-mrbgem](https://github.com/minishibakobo/spinel-mrbgem). The interpreted baseline in the
 seed is `bench_tick_rb`.
 
 The seed in `Sources/ContentView.swift` first checks that the interpreted and
