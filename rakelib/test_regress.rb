@@ -193,7 +193,8 @@ class TestRegress < Minitest::Test
                                       step("after", deps: ["long1"])])
     pids = %w[long1 long2].map { |n| record(n) + ".pid" }
     t0 = Time.now
-    sleep 0.05 until pids.all? { |f| File.exist?(f) } || Time.now - t0 > 10
+    sleep 0.05 until pids.all? { |f| File.exist?(f) } || Time.now - t0 > 60
+    assert pids.all? { |f| File.exist?(f) }, "the steps did not start within 60s"
     Process.kill("TERM", pid)
     status, secs = wait_child(pid, 10)
 
