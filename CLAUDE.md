@@ -139,12 +139,13 @@ regexが `invalid byte sequence` で落ちる。
 
 build / clone / 署名のlogは長い。main contextに流し込むと判断の質が落ちるので分離する。
 
-- **haiku subagent**: 決定論的なコマンド実行（build、install、`rake refresh`、tmuxの長尺job、
-  scriptによる書換え、read系のgit plumbing）。実行するコマンドをverbatimで渡し、raw outputをそのまま
-  返させる。解釈・要約・改変をさせない
-- **sonnet subagent**: logと証拠の解釈（build log / link error / test出力 / `git log`）。
-  事実と推論を分けて報告させ、推奨は求めない
-- **main**: 何を実行するかの決定、reportの吟味（「成功」を鵜呑みにせずtool結果と突合）、
-  scopeとplanの管理、userとの対話。自分で長いlogを読まない
+- **haiku subagent**: 長くて結果が決まっている実行（build、install、`rake refresh`、`rake regress`、
+  tmuxの長尺job）。実行するコマンドをverbatimで渡し、出力は全部fileへリダイレクトさせ、終了codeと
+  logのpathを返させる。解釈、修正、再試行はさせない。コマンドが終わってから報告させ、logのmtimeが
+  今回の実行のものかをmainが確かめる
+- **main**: 何を実行するかの決定、logの件数・失敗・errorの前後を読んでの原因の判断、
+  reportの吟味（「成功」を鵜呑みにせずtool結果と突合）、scopeとplanの管理、userとの対話
+
+調査と実装の委譲は`~/dev/src/CLAUDE.md`のsubagentの節に従う。
 
 進捗報告は必ずtool結果に紐づける。未検証は未検証と書く。失敗は出力付きでそのまま報告する。
