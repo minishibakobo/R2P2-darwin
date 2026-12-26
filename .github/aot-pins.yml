@@ -2,5 +2,5 @@
 # kernels (examples/ios/*/aot-kernel/) are verified against. Read by
 # `rake aot:*` (Rakefile / rakelib/aot.rake) and by .github/workflows/ci.yml —
 # never hardcode either ref anywhere else.
-spinel: 710eb83fcb4e5edce1a8bbebe7eb5c9713dd3129
-spinel-mrbgem: 636e552de1e23546485e9b2a5daed30239507bc5
+spinel: 26b67777a07ae629bb19422bc9f90f7d9e0cb0cd
+spinel-mrbgem: 94532b158177a295b095f40be1d41a9180a2fa5b
