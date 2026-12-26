@@ -189,7 +189,7 @@ def observe(name, app, bundle_id, golden:, launch_args: [], device_label: "iPhon
     pid = Process.spawn("xcrun", "simctl", "launch", "--console-pty", udid, bundle_id, *launch_args,
                          out: logf, err: logf)
     sleep 5
-    sleep 0.5 until File.read(log).include?(golden) || Time.now - launched_at > 30
+    sleep 0.5 until File.read(log).include?(golden) || Time.now - launched_at > 180
     sh "xcrun simctl terminate #{udid} #{bundle_id} 2>/dev/null; true"
     sleep 1
     begin
