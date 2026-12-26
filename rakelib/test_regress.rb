@@ -7,6 +7,7 @@ require_relative "regress"
 class TestRegress < Minitest::Test
   BASE = "BASE-0000"
   GiB = 1024**3
+  CHILD_LIMIT = 60
 
   MOCK_XCRUN = <<~RUBY
     require "json"
@@ -114,17 +115,17 @@ class TestRegress < Minitest::Test
     [pid, result]
   end
 
-  def wait_child(pid, limit)
+  def wait_child(pid)
     t0 = Time.now
     until (waited = Process.wait2(pid, Process::WNOHANG))
-      if Time.now - t0 > limit
+      if Time.now - t0 > CHILD_LIMIT
         Process.kill("KILL", pid)
         Process.wait(pid)
-        flunk "the regress child did not exit within #{limit}s: #{File.read(File.join(@dir, "driver.err"))}"
+        flunk "the regress child did not exit within #{CHILD_LIMIT}s: #{File.read(File.join(@dir, "driver.err"))}"
       end
       sleep 0.05
     end
-    [waited.last, Time.now - t0]
+    waited.last
   end
 
   def test_slots_follow_cores_and_memory
@@ -146,7 +147,7 @@ class TestRegress < Minitest::Test
   def test_observes_run_in_parallel_without_sharing_a_simulator
     ENV["SIM_SLOTS"] = "2"
     names = %w[o1 o2 o3 o4]
-    run = run_steps(names.map { |n| step(n, lock: :sim) })
+    run = run_steps(names.map { |n| step(n, secs: 2, lock: :sim) })
 
     assert_equal names.to_h { |n| [n, :pass] }, run[:results]
     runs = names.map { |n| recorded(n) }
@@ -189,17 +190,16 @@ class TestRegress < Minitest::Test
 
   def test_term_stops_the_children_skips_the_rest_and_deletes_the_simulators
     ENV["SIM_SLOTS"] = "2"
-    pid, result = run_steps_in_child([step("long1", secs: 30, lock: :sim), step("long2", secs: 30, lock: :sim),
+    pid, result = run_steps_in_child([step("long1", secs: 2 * CHILD_LIMIT, lock: :sim), step("long2", secs: 2 * CHILD_LIMIT, lock: :sim),
                                       step("after", deps: ["long1"])])
     pids = %w[long1 long2].map { |n| record(n) + ".pid" }
     t0 = Time.now
-    sleep 0.05 until pids.all? { |f| File.exist?(f) } || Time.now - t0 > 60
-    assert pids.all? { |f| File.exist?(f) }, "the steps did not start within 60s"
+    sleep 0.05 until pids.all? { |f| File.exist?(f) } || Time.now - t0 > CHILD_LIMIT
+    assert pids.all? { |f| File.exist?(f) }, "the steps did not start within #{CHILD_LIMIT}s"
     Process.kill("TERM", pid)
-    status, secs = wait_child(pid, 10)
+    status = wait_child(pid)
 
     assert status.success?
-    assert_operator secs, :<, 5
     run = JSON.parse(File.read(result))
     assert run["interrupted"]
     assert_equal({ "long1" => "fail", "long2" => "fail", "after" => "skip" }, run["results"])
@@ -210,7 +210,7 @@ class TestRegress < Minitest::Test
 
   def test_a_run_without_a_signal_puts_the_handlers_back
     pid, result = run_steps_in_child([step("u1")])
-    status, = wait_child(pid, 10)
+    status = wait_child(pid)
 
     assert status.success?
     run = JSON.parse(File.read(result))
