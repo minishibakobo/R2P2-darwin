@@ -60,7 +60,7 @@ class TestRegress < Minitest::Test
     @dir = Dir.mktmpdir("test_regress")
     bin = File.join(@dir, "bin")
     Dir.mkdir(bin)
-    File.write(File.join(bin, "xcrun"), "#!#{RbConfig.ruby}\n#{MOCK_XCRUN}")
+    File.write(File.join(bin, "xcrun"), "#!/usr/bin/env ruby\n#{MOCK_XCRUN}")
     File.chmod(0o755, File.join(bin, "xcrun"))
     @state = File.join(@dir, "state.json")
     @log = File.join(@dir, "xcrun.log")
