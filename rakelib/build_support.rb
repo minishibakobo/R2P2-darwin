@@ -102,6 +102,18 @@ def mruby_build_record(inputs, output)
   "#{inputs} #{stat.size} #{stat.mtime.to_r}"
 end
 
+def fetch_pinned_gems(env)
+  File.read(env["MRUBY_CONFIG"]).split("conf.gem ").each do |gem|
+    name = gem[/github: "[^"]*\/([^"]+)"/, 1]
+    commit = gem[/checksum_hash: "([0-9a-f]+)"/, 1]
+    next unless name && commit
+    Dir.glob(File.join(env["MRUBY_BUILD_DIR"], "repos", "*", name)).each do |clone|
+      next if system("git", "-C", clone, "cat-file", "-e", commit, err: File::NULL)
+      sh "git", "-C", clone, "fetch", "--quiet", "origin"
+    end
+  end
+end
+
 def mruby_build(env, record, output)
   want = mruby_inputs_digest(env)
   if want && File.file?(output) && File.file?(record) && File.read(record) == mruby_build_record(want, output)
@@ -109,6 +121,7 @@ def mruby_build(env, record, output)
     return File.read(record)
   end
   rm_f record
+  fetch_pinned_gems(env)
   sh env, "rake", chdir: PICORUBY_SRC
   return nil unless want && File.file?(output) && mruby_inputs_digest(env) == want
   File.write(record, mruby_build_record(want, output))
