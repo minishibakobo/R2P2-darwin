@@ -140,7 +140,7 @@ namespace :macos do
 
     single_cfg = File.join(ROOT, "build_config", "r2p2-picoruby-darwin-single.rb")
     env = macos_build_env(single_cfg).merge("R2P2_SINGLE_GEM_PATH" => gem_dir)
-    sh env, "cd #{PICORUBY_SRC.shellescape} && rake"
+    sh env, "rake", chdir: PICORUBY_SRC
 
     puts ""
     puts "Single binary built: #{macos_bin(name, single_cfg)}"

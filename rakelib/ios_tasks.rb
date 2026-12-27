@@ -25,8 +25,7 @@ end
 desc "Fetch picoruby into vendor/picoruby (env: PICORUBY_REPO / PICORUBY_REF; ~1.2GB with submodules)"
 task :setup do
   unless Dir.exist?(PICORUBY_SRC)
-    sh "git clone --recursive --branch #{PICORUBY_REF.shellescape} " \
-       "#{PICORUBY_REPO.shellescape} #{PICORUBY_SRC.shellescape}"
+    sh "git", "clone", "--recursive", "--branch", PICORUBY_REF, PICORUBY_REPO, PICORUBY_SRC
   end
   generate_prism_templates(stale_only: true)
 end
@@ -34,11 +33,11 @@ end
 desc "Re-fetch PICORUBY_REF into the existing vendor/picoruby (env: PICORUBY_REPO / PICORUBY_REF)"
 task :refresh do
   raise "vendor/picoruby absent; run `rake setup`" unless Dir.exist?(PICORUBY_SRC)
-  sh "git -C #{PICORUBY_SRC.shellescape} fetch #{PICORUBY_REPO.shellescape} #{PICORUBY_REF.shellescape}"
-  sh "git -C #{PICORUBY_SRC.shellescape} checkout -B #{PICORUBY_REF.shellescape} FETCH_HEAD"
-  sh "git -C #{PICORUBY_SRC.shellescape} submodule update --init --recursive"
-  sh "git -C #{PICORUBY_SRC.shellescape} submodule foreach --quiet --recursive git clean -ffdxq"
-  sh "git -C #{PICORUBY_SRC.shellescape} clean -ffdxq"
+  sh "git", "-C", PICORUBY_SRC, "fetch", PICORUBY_REPO, PICORUBY_REF
+  sh "git", "-C", PICORUBY_SRC, "checkout", "-B", PICORUBY_REF, "FETCH_HEAD"
+  sh "git", "-C", PICORUBY_SRC, "submodule", "update", "--init", "--recursive"
+  sh "git", "-C", PICORUBY_SRC, "submodule", "foreach", "--quiet", "--recursive", "git", "clean", "-ffdxq"
+  sh "git", "-C", PICORUBY_SRC, "clean", "-ffdxq"
   generate_prism_templates
 end
 
@@ -69,7 +68,7 @@ def define_ios_example(name:, label:, dir:, scheme:, lib_phrase:, golden:, devic
 
       desc "Generate the #{label} Xcode project from project.yml"
       task :gen do
-        sh "cd #{app_dir.shellescape} && xcodegen generate"
+        sh "xcodegen", "generate", chdir: app_dir
       end
 
       desc "Build the #{label} app for the iOS Simulator"
@@ -184,7 +183,7 @@ namespace :ios do
       task :run do
         app = built_app(derived, "*-maccatalyst", "PicoRubyRunner", "ios:repl:mac:build")
         args = Shellwords.split(ENV["APP_LAUNCH_ARGS"].to_s)
-        sh "open -n #{app.shellescape}#{args.empty? ? "" : " --args #{args.shelljoin}"}"
+        sh "open", "-n", app, *(args.empty? ? [] : ["--args", *args])
       end
 
       desc "Full Mac pipeline: mac:lib -> gen -> mac:build -> mac:run"
@@ -197,9 +196,9 @@ namespace :ios do
     task :write do
       src = File.join(ROOT, "examples", "ios", "virtual-peripheral", "tools", "ble_write.swift")
       bin = File.join(ROOT, "build", "ble_write")
-      sh "swiftc -O #{src.shellescape} -o #{bin.shellescape}"
+      sh "swiftc", "-O", src, "-o", bin
       # WRITE_HEX / TARGET_NAME / APP_SERVICES pass through the environment.
-      sh bin.shellescape
+      sh bin
     end
   end
 end
@@ -220,7 +219,7 @@ namespace :watchos do
 
     desc "Generate the Watch LED Toggle Xcode project from project.yml"
     task :gen do
-      sh "cd #{watch_dir.shellescape} && xcodegen generate"
+      sh "xcodegen", "generate", chdir: watch_dir
     end
 
     desc "Build the Watch LED Toggle app for the watchOS Simulator"
@@ -301,7 +300,7 @@ end
 
 def external_app_gen(platform)
   a = external_app(platform)
-  sh({ "R2P2_DARWIN" => ROOT }, "cd #{a[:dir].shellescape} && xcodegen generate")
+  sh({ "R2P2_DARWIN" => ROOT }, "xcodegen", "generate", chdir: a[:dir])
 end
 
 def external_app_launch_opts

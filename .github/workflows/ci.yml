@@ -46,7 +46,7 @@ jobs:
             build/r2p2-picoruby-host
             build/r2p2-picoruby-darwin-ble
             build/ios-repl-sim
-          key: build-${{ steps.picoruby.outputs.sha }}-${{ hashFiles('build_config/**', 'bridge/**', 'examples/ios/repl/aot-kernel/**', '.github/aot-pins.yml', 'rakelib/aot.rake', 'Rakefile') }}
+          key: build-${{ steps.picoruby.outputs.sha }}-${{ hashFiles('build_config/**', 'bridge/**', 'examples/ios/repl/aot-kernel/**', '.github/aot-pins.yml', 'rakelib/aot.rake', 'rakelib/aot_entries.rb', 'Rakefile') }}
 
       # Host-only, in parallel: every test_*.rb, the Swift package tests, the
       # bridge smoke test, macos:test, and the BLE-config host build with the
