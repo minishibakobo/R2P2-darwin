@@ -87,6 +87,6 @@ MRuby::CrossBuild.new("ios-repl-catalyst") do |conf|
   # picorake-bin: an iOS app cannot start processes, and picorake-bin builds a
   # host executable a cross-build cannot produce.
   conf.gem github: "minishibakobo/picorake", path: "mrbgems/picorake-cli",
-           checksum_hash: "b46d1ea6fadda20aecd093066ad37ca58671a7b5"
+           checksum_hash: "a07e7e65b5ad42c4322e3c99287f0e5d34457859"
   conf.gem File.expand_path("../examples/ios/repl/picoruby-picorake_repl", __dir__)
 end
