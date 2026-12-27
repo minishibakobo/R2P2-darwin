@@ -145,14 +145,14 @@ Add `conf.gem core: "picoruby-picotest"` too if you want to run the tests
 in this directory.
 
 Host requirements: Xcode Command Line Tools (clang + Swift 6.3+), Homebrew
-`openssl@3` (the networking gembox links ssl/crypto). Bluetooth must be on
+`openssl@4` (the networking gembox links ssl/crypto). Bluetooth must be on
 and the terminal (or app launching the binary) must hold Bluetooth
 permission under *System Settings → Privacy & Security → Bluetooth*. Build
 with the brew paths so the linker finds OpenSSL:
 
 ```
-export LDFLAGS="-L$(brew --prefix openssl@3)/lib"
-export CFLAGS="-I$(brew --prefix openssl@3)/include"
+export LDFLAGS="-L$(brew --prefix openssl@4)/lib"
+export CFLAGS="-I$(brew --prefix openssl@4)/include"
 MRUBY_CONFIG=path/to/your_config.rb rake
 ```
 
