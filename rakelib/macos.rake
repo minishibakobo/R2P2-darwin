@@ -1,16 +1,19 @@
 # macOS (Darwin) host-native build & run: the macos: namespace. Uses the main
 # Rakefile's ROOT / PICORUBY_SRC / BUILD_DIR constants and its `setup` task.
 
-# Brew openssl@3 prefix on LDFLAGS/CFLAGS so the networking gembox can find
-# ssl/crypto. Inert if openssl@3 isn't brew-installed.
 def macos_config
   File.absolute_path(ENV["MRUBY_CONFIG"] || DEFAULT_HOST_CONFIG)
 end
 
+# The installed Homebrew OpenSSL. `brew --prefix` names the directory of a formula that is not installed, too.
+def brew_openssl
+  %w[openssl@4 openssl@3].map { |formula| `brew --prefix #{formula} 2>/dev/null`.strip }.find { |dir| !dir.empty? && File.directory?(dir) }
+end
+
+# The networking gembox finds ssl/crypto through LDFLAGS and CFLAGS.
 def macos_build_env(cfg = macos_config)
   env = host_env(cfg)
-  ssl = `brew --prefix openssl@3 2>/dev/null`.strip
-  unless ssl.empty?
+  if (ssl = brew_openssl)
     env["LDFLAGS"] = [ENV["LDFLAGS"], "-L#{ssl}/lib"].compact.join(" ")
     env["CFLAGS"]  = [ENV["CFLAGS"],  "-I#{ssl}/include"].compact.join(" ")
   end
@@ -22,7 +25,7 @@ def macos_bin(name, cfg = macos_config)
 end
 
 namespace :macos do
-  desc "Verify macOS host prerequisites (Xcode CLT, brew openssl@3, Swift)"
+  desc "Verify macOS host prerequisites (Xcode CLT, Homebrew OpenSSL, Swift)"
   task :check do
     ok = true
     if system("xcode-select", "-p", out: File::NULL, err: File::NULL)
@@ -31,12 +34,11 @@ namespace :macos do
       warn "Xcode CLT:  missing — run `xcode-select --install`"
       ok = false
     end
-    ssl = `brew --prefix openssl@3 2>/dev/null`.strip
-    if ssl.empty?
-      warn "openssl@3:  missing — run `brew install openssl@3` (networking gem links ssl/crypto)"
-      ok = false
+    if (ssl = brew_openssl)
+      puts "OpenSSL:    #{ssl}"
     else
-      puts "openssl@3:  #{ssl}"
+      warn "OpenSSL:    missing — run `brew install openssl@4` (networking gem links ssl/crypto)"
+      ok = false
     end
     swift = `swift --version 2>/dev/null`.lines.first&.strip
     if swift.nil? || swift.empty?

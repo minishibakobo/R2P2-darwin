@@ -261,7 +261,7 @@ macOSではpicorubyは組み込みVMではなくネイティブに動くため�
 `./build/host`、それ以外の設定の出力先は`./build/<設定のbasename>/host`です。
 
 ```sh
-rake macos:check                                # Xcode CLT / brew openssl@3 / Swift
+rake macos:check                                # Xcode CLT / HomebrewのOpenSSL / Swift
 rake macos:build                                # ./build/host/bin/{r2p2,picoruby}（既定の設定）
 rake macos:test                                 # macos:build後、閉じたTCPの相手への送信を確かめる
 rake macos:run                                  # r2p2 シェル
@@ -269,7 +269,7 @@ rake macos:run APP=path/to.rb                   # Ruby ファイルを1つ実行
 rake macos:single APP=examples/macos/ls/ls.rb   # スクリプトを埋め込んだ単一バイナリ
 ```
 
-ここではCommand Line Toolsで十分です。Homebrewの`openssl@3`が要るのは、ホスト
+ここではCommand Line Toolsで十分です。Homebrewの`openssl@4`か`openssl@3`が要るのは、ホスト
 ビルドがnetworking gemboxを含むためだけです。ビルド設定は`MRUBY_CONFIG`で選び
 ます。`r2p2-picoruby-darwin.rb`がホストのベース、
 `r2p2-picoruby-darwin-ble.rb`がpicoruby-ble、hal-ble-darwin、hal-cyw43-darwin、
@@ -506,7 +506,7 @@ MRUBY_CONFIG=$(cd ../.. && pwd)/build_config/r2p2-picoruby-ios-rng-sim.rb \
 |---|---|
 | macOS | 27.2.1 |
 | Xcode | 27.2 (27B52) |
-| Ruby | 4.0.10 |
+| Ruby | 4.1.0 |
 
 実機ビルドは物理iPhone（`arm64`）とApple Watch（`arm64_32`）に対して、無料の
 Apple ID Personal Teamで署名して実行を確認しています。

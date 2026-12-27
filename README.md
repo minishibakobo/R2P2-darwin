@@ -281,7 +281,7 @@ tasks produce binaries instead of apps. The default config
 builds into `./build/<config basename>/host`.
 
 ```sh
-rake macos:check                                # Xcode CLT, brew openssl@3, Swift
+rake macos:check                                # Xcode CLT, Homebrew OpenSSL, Swift
 rake macos:build                                # ./build/host/bin/{r2p2,picoruby} for the default config
 rake macos:test                                 # macos:build, then check a send to a closed TCP peer
 rake macos:run                                  # the r2p2 shell
@@ -289,7 +289,7 @@ rake macos:run APP=path/to.rb                   # run one Ruby file
 rake macos:single APP=examples/macos/ls/ls.rb   # a standalone binary with the script embedded
 ```
 
-The Command Line Tools are enough here; Homebrew's `openssl@3` is needed only
+The Command Line Tools are enough here; Homebrew's `openssl@4` or `openssl@3` is needed only
 because the host build pulls in the networking gembox. `MRUBY_CONFIG` selects
 the build config: `r2p2-picoruby-darwin.rb` is the host base,
 `r2p2-picoruby-darwin-ble.rb` adds picoruby-ble, hal-ble-darwin,
@@ -536,7 +536,7 @@ MRUBY_CONFIG=$(cd ../.. && pwd)/build_config/r2p2-picoruby-ios-rng-sim.rb \
 |---|---|
 | macOS | 27.2.1 |
 | Xcode | 27.2 (27B52) |
-| Ruby | 4.0.10 |
+| Ruby | 4.1.0 |
 
 Device builds have been exercised against a physical iPhone (`arm64`) and an
 Apple Watch (`arm64_32`) signed with a free Apple ID Personal Team.
