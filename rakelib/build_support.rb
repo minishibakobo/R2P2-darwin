@@ -109,7 +109,7 @@ def mruby_build(env, record, output)
     return File.read(record)
   end
   rm_f record
-  sh env, "cd #{PICORUBY_SRC.shellescape} && rake"
+  sh env, "rake", chdir: PICORUBY_SRC
   return nil unless want && File.file?(output) && mruby_inputs_digest(env) == want
   File.write(record, mruby_build_record(want, output))
   File.read(record)
@@ -187,6 +187,6 @@ def generate_prism_templates(stale_only: false)
       puts "prism templates: template.rb absent (#{template}); skipping"
       next
     end
-    sh "cd #{dir.shellescape} && #{RbConfig.ruby.shellescape} templates/template.rb"
+    sh RbConfig.ruby, "templates/template.rb", chdir: dir
   end
 end

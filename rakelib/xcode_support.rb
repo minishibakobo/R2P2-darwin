@@ -39,12 +39,12 @@ end
 # -allowProvisioningDeviceRegistration (see `xcodebuild -help`).
 def device_build(proj, scheme, derived, archs:, platform: "iOS")
   dest = connected_destination(proj, scheme, platform)
-  destination, registration = dest ? ["id=#{dest}", " -allowProvisioningDeviceRegistration"] :
-                                     ["generic/platform=#{platform}", ""]
-  sh "xcodebuild -project #{proj.shellescape} -scheme #{scheme} " \
-     "-destination '#{destination}' " \
-     "-derivedDataPath #{derived.shellescape} " \
-     "ARCHS=#{archs} -allowProvisioningUpdates#{registration} build"
+  destination, registration = dest ? ["id=#{dest}", ["-allowProvisioningDeviceRegistration"]] :
+                                     ["generic/platform=#{platform}", []]
+  sh "xcodebuild", "-project", proj, "-scheme", scheme,
+     "-destination", destination,
+     "-derivedDataPath", derived,
+     "ARCHS=#{archs}", "-allowProvisioningUpdates", *registration, "build"
 end
 
 # The iPad app built for Mac Catalyst: a macOS app, so "Sign to Run Locally"
@@ -52,10 +52,10 @@ end
 # instead, the iOS build would need a team's signature: ad-hoc is refused for
 # the iOS SDK, and macOS refuses to launch it unprovisioned (LS error -10673).
 def catalyst_build(proj, scheme, derived)
-  sh "xcodebuild -project #{proj.shellescape} -scheme #{scheme} " \
-     "-destination 'platform=macOS,arch=arm64,variant=Mac Catalyst' " \
-     "-derivedDataPath #{derived.shellescape} " \
-     "CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build"
+  sh "xcodebuild", "-project", proj, "-scheme", scheme,
+     "-destination", "platform=macOS,arch=arm64,variant=Mac Catalyst",
+     "-derivedDataPath", derived,
+     "CODE_SIGN_STYLE=Manual", "CODE_SIGN_IDENTITY=-", "DEVELOPMENT_TEAM=", "build"
 end
 
 # Unsigned generic-device build: compiles and links the device app against
@@ -64,22 +64,22 @@ end
 # symbol missing from the device archive) surfaces before the signing/install
 # session. Signing and install stay with `device:build` / `device:run`.
 def device_check_build(proj, scheme, derived, archs:, platform: "iOS")
-  sh "xcodebuild -project #{proj.shellescape} -scheme #{scheme} " \
-     "-destination 'generic/platform=#{platform}' " \
-     "-derivedDataPath #{derived.shellescape} " \
-     "ARCHS=#{archs} CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build"
+  sh "xcodebuild", "-project", proj, "-scheme", scheme,
+     "-destination", "generic/platform=#{platform}",
+     "-derivedDataPath", derived,
+     "ARCHS=#{archs}", "CODE_SIGNING_ALLOWED=NO", "CODE_SIGNING_REQUIRED=NO", "build"
 end
 
 # Simulator build. libmruby.a (and, where present, the PicoBLEDarwin Swift
 # package) are arm64 only; restrict to arm64 so the linker does not reject them
 # for the x86_64 slice of the generic simulator destination.
 def sim_build(proj, scheme, derived, platform: "iOS Simulator", exclude_x86_64: true)
-  archs = "ARCHS=arm64 ONLY_ACTIVE_ARCH=NO"
-  archs += " EXCLUDED_ARCHS=x86_64" if exclude_x86_64
-  sh "xcodebuild -project #{proj.shellescape} " \
-     "-scheme #{scheme} -destination 'generic/platform=#{platform}' " \
-     "-derivedDataPath #{derived.shellescape} " \
-     "#{archs} build"
+  archs = ["ARCHS=arm64", "ONLY_ACTIVE_ARCH=NO"]
+  archs << "EXCLUDED_ARCHS=x86_64" if exclude_x86_64
+  sh "xcodebuild", "-project", proj, "-scheme", scheme,
+     "-destination", "generic/platform=#{platform}",
+     "-derivedDataPath", derived,
+     *archs, "build"
 end
 
 # Path to the built .app under <derived>/Build/Products; raises with the build
@@ -114,10 +114,10 @@ end
 # "Apple Watch"), then install and launch the app.
 def sim_install_launch(device_label, app, bundle_id)
   udid = first_available_sim(device_label)
-  sh "xcrun simctl boot #{udid} 2>/dev/null; true"
-  sh "open -a Simulator"
-  sh "xcrun simctl install #{udid} #{app.shellescape}"
-  sh "xcrun simctl launch #{udid} #{bundle_id}"
+  system("xcrun", "simctl", "boot", udid, err: File::NULL)
+  sh "open", "-a", "Simulator"
+  sh "xcrun", "simctl", "install", udid, app
+  sh "xcrun", "simctl", "launch", udid, bundle_id
 end
 
 # UDID of the reachable physical device matching `pattern` (/iPhone|iPad/ or
@@ -133,10 +133,10 @@ end
 # Install and launch the app on the connected device via devicectl.
 def device_install_launch(pattern, label, app, bundle_id, launch_args: [], terminate_existing: false)
   dev = devicectl_udid(pattern, label)
-  sh "xcrun devicectl device install app --device #{dev} #{app.shellescape}"
-  flags = terminate_existing ? "--console --terminate-existing" : "--console"
-  target = launch_args.empty? ? bundle_id.shellescape : "-- #{[bundle_id, *launch_args].shelljoin}"
-  sh "xcrun devicectl device process launch #{flags} --device #{dev} #{target}"
+  sh "xcrun", "devicectl", "device", "install", "app", "--device", dev, app
+  flags = terminate_existing ? ["--console", "--terminate-existing"] : ["--console"]
+  target = launch_args.empty? ? [bundle_id] : ["--", bundle_id, *launch_args]
+  sh "xcrun", "devicectl", "device", "process", "launch", *flags, "--device", dev, *target
 end
 
 # Simulator kept booted and never recreated/erased, so its DiagnosticReports
@@ -171,7 +171,7 @@ end
 
 def observe(name, app, bundle_id, golden:, launch_args: [], device_label: "iPhone")
   udid = device_label == "iPhone" ? observe_iphone_sim : first_available_sim(device_label)
-  sh "xcrun simctl bootstatus #{udid} -b"
+  sh "xcrun", "simctl", "bootstatus", udid, "-b"
   n    = Integer(ENV["OBSERVE_N"] || 1)
   observe_dir = File.join(BUILD_DIR, "observe")
   mkdir_p observe_dir
@@ -179,10 +179,10 @@ def observe(name, app, bundle_id, golden:, launch_args: [], device_label: "iPhon
   crash_dir = File.expand_path("~/Library/Logs/DiagnosticReports")
   process_name = bundle_id.split(".").last
 
-  sh "xcrun simctl install #{udid} #{app.shellescape}"
+  sh "xcrun", "simctl", "install", udid, app
 
   statuses = (1..n).map do |i|
-    sh "xcrun simctl terminate #{udid} #{bundle_id} 2>/dev/null; true"
+    system("xcrun", "simctl", "terminate", udid, bundle_id, err: File::NULL)
     log = File.join(observe_dir, "#{name}_run#{i}.txt")
     launched_at = Time.now
     logf = File.open(log, "w")
@@ -190,7 +190,7 @@ def observe(name, app, bundle_id, golden:, launch_args: [], device_label: "iPhon
                          out: logf, err: logf)
     sleep 5
     sleep 0.5 until File.read(log).include?(golden) || Time.now - launched_at > 180
-    sh "xcrun simctl terminate #{udid} #{bundle_id} 2>/dev/null; true"
+    system("xcrun", "simctl", "terminate", udid, bundle_id, err: File::NULL)
     sleep 1
     begin
       Process.kill("TERM", pid)

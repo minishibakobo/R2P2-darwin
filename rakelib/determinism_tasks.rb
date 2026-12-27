@@ -8,7 +8,7 @@
 def libmruby_content_hash(lib)
   require "tmpdir"
   Dir.mktmpdir do |d|
-    sh "cd #{d.shellescape} && ar x #{lib.shellescape}"
+    sh "ar", "x", lib, chdir: d
     members = Dir.glob(File.join(d, "*")).sort
     Digest::SHA256.hexdigest(
       members.map { |f| "#{File.basename(f)}:#{Digest::SHA256.file(f).hexdigest}" }.join("\n")

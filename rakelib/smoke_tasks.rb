@@ -19,7 +19,7 @@ def link_bridge(config, main_c, out)
     MRB_BASELINE_PROFILE=1
     MRB_TICK_UNIT=4 MRB_TIMESLICE_TICK_COUNT=3
     MRB_USE_TASK_SCHEDULER=1 MRB_USE_VM_SWITCH_DISPATCH=1
-  ].map { |d| "-D#{d}" }.join(" ")
+  ].map { |d| "-D#{d}" }
 
   # picoruby.h uses angle-bracket includes for mrc_common.h (mruby-compiler),
   # mruby.h (picoruby-mruby/lib/mruby), and prism.h (mruby-compiler/lib/prism).
@@ -39,12 +39,10 @@ def link_bridge(config, main_c, out)
     File.join(PICORUBY_SRC, "mrbgems", "picoruby-mruby", "lib", "mruby",
               "mrbgems", "mruby-task", "include"),
     File.join(ROOT, "bridge"),
-  ].map { |p| "-I #{p.shellescape}" }.join(" ")
+  ].flat_map { |p| ["-I", p] }
 
-  sh "clang #{defines} #{includes} " \
-     "#{File.join(ROOT, "bridge", main_c).shellescape} " \
-     "#{File.join(ROOT, "bridge", "picoruby_bridge.c").shellescape} " \
-     "#{lib.shellescape} -o #{out.shellescape}"
+  sh "clang", *defines, *includes, File.join(ROOT, "bridge", main_c),
+     File.join(ROOT, "bridge", "picoruby_bridge.c"), lib, "-o", out
 end
 
 desc "Compile + run the bridge smoke test on the host"

@@ -13,7 +13,6 @@
 require "yaml"
 require "fileutils"
 require "open3"
-require "prism"
 require_relative "aot_perl"
 
 AOT_PINS_FILE = File.join(ROOT, ".github", "aot-pins.yml")
@@ -37,13 +36,12 @@ def aot_kernels
   end
 end
 
-# The `Module.method` entries a kernel file exports: every `def self.` of its
-# top-level modules.
+# The `Module.method` entries a kernel file exports. CRuby reads them, as the
+# prism gem's Ruby API is not in PicoRuby, which may be running this file.
 def aot_entries(rb)
-  Prism.parse_file(rb).value.statements.body.grep(Prism::ModuleNode).flat_map do |mod|
-    defs = mod.body ? mod.body.body.grep(Prism::DefNode).select { |d| d.receiver.is_a?(Prism::SelfNode) } : []
-    defs.map { |d| "#{mod.name}.#{d.name}" }
-  end
+  out, err, status = Open3.capture3(RbConfig.ruby, File.join(__dir__, "aot_entries.rb"), rb)
+  raise "aot_entries.rb #{rb} failed:\n#{err}" unless status.success?
+  out.split("\n")
 end
 
 def aot_git_head(dir)
